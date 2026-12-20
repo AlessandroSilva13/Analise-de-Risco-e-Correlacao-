@@ -10,7 +10,7 @@ tickers = ['PETR4.SA', 'VALE3.SA', 'ITUB4.SA', 'BBDC4.SA', 'WEGE3.SA', 'ABEV3.SA
 dados = yf.download(tickers, period="1y")
 
 
-retornos = dados.pct_change().dropna()
+retornos = dados['Close'].pct_change().dropna()
 correlacao = retornos.corr()
 
 
